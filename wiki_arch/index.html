@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Wiki_Arch — живой граф архитектуры</title>
+<meta name="description" content="Архитектурная вторая память для ИИ-агентов: InfluxDB 3, YDB, методология AI-PDLC и фабрика кода в одном трёхмерном графе знаний.">
+<meta name="theme-color" content="#06070b">
+<meta property="og:title" content="Wiki_Arch — живой граф архитектуры">
+<meta property="og:description" content="174 заметки, 900+ связей и 260+ диаграмм о том, как устроены InfluxDB 3, YDB и фабрика кода AI-PDLC.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2306070b'/%3E%3Ccircle cx='20' cy='22' r='6' fill='%23c8f560'/%3E%3Ccircle cx='44' cy='20' r='5' fill='%235ad1ff'/%3E%3Ccircle cx='40' cy='44' r='7' fill='%23ff7a59'/%3E%3Ccircle cx='18' cy='44' r='4' fill='%23ffd166'/%3E%3Cpath d='M20 22L44 20L40 44L18 44Z' stroke='white' stroke-opacity='.5' fill='none' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Onest:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap&subset=cyrillic" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <a class="logo" href="#top" aria-label="Wiki_Arch, в начало"><span class="logo-dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Wiki_Arch</a>
+  <nav class="nav-links" aria-label="Разделы">
+    <a href="#bases">Базы</a><a href="#anatomy">Анатомия</a><a href="#method">Метод</a><a href="#factory">Фабрика</a><a href="#catalog">Каталог</a>
+  </nav>
+  <button class="kbtn" id="openSearch" type="button" aria-label="Поиск по заметкам"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span>Поиск</span><kbd>⌘K</kbd></button>
+</header>
+
+<main id="top">
+<section class="hero" aria-labelledby="hero-h">
+  <canvas id="stars" aria-hidden="true"></canvas>
+  <canvas id="graph" role="img" aria-label="Трёхмерный граф заметок базы знаний: узлы — заметки, цвет — база, линии — ссылки между заметками"></canvas>
+  <div class="hero-copy">
+    <h1 id="hero-h">Архитектура четырёх систем <span class="grad">в одном живом графе</span></h1>
+    <p class="lead">Каждая точка — заметка, каждая линия — ссылка. <b data-count="notes">174</b> заметки, <b data-count="edges">914</b> связей и <b data-count="diagrams">263</b> диаграммы о том, как устроены InfluxDB&nbsp;3, YDB и фабрика кода AI-PDLC. Утверждения сверены с исходниками.</p>
+    <div class="cta">
+      <button class="btn primary" id="explore" type="button">Исследовать граф</button>
+      <button class="btn ghost" id="searchCta" type="button">Найти заметку <kbd>/</kbd></button>
+    </div>
+  </div>
+  <div class="legend" id="legend" role="group" aria-label="Фильтр по базам"></div>
+  <div class="hint" id="hint" aria-hidden="true">Тяните, чтобы вращать · наведите на точку · нажмите, чтобы открыть</div>
+  <div class="tip" id="tip" role="status" aria-live="polite"></div>
+  <div class="loader" id="loader"><span></span>Собираю граф…</div>
+</section>
+
+<section class="sec" id="bases" aria-labelledby="bases-h">
+  <div class="wrap">
+    <h2 id="bases-h" class="reveal">Четыре базы знаний, один формат</h2>
+    <p class="sub reveal">Две внешние системы, разобранные по исходникам, методология, которую фабрика воплощает в коде, и сам проект. У каждой базы есть карта входа, слои архитектуры, понятия и DDD-разбор.</p>
+    <div class="cards" id="cards"></div>
+  </div>
+</section>
+
+<section class="sec alt" id="anatomy" aria-labelledby="anatomy-h">
+  <div class="wrap two">
+    <div>
+      <h2 id="anatomy-h" class="reveal">Анатомия базы: от карты входа до источников</h2>
+      <p class="sub reveal">Заметки разложены по слоям. Архитектура показывает потоки данных, понятия — атомарные идеи, индексы и крейты — код, DDD — домен, исследования и источники — откуда известно то, что написано.</p>
+      <ul class="principles reveal">
+        <li><b>Атомарность.</b> Одна заметка — одна тема.</li>
+        <li><b>Плотные связи.</b> Wikilinks образуют навигационный граф, который вы видели наверху.</li>
+        <li><b>Метаданные для машин.</b> YAML-frontmatter: тип, теги, версия, источник.</li>
+        <li><b>Исполняемые диаграммы.</b> Mermaid читается как текст и рендерится как схема.</li>
+      </ul>
+    </div>
+    <div class="layers reveal" id="layers" aria-label="Число заметок по слоям и базам"></div>
+  </div>
+</section>
+
+<section class="sec" id="method" aria-labelledby="method-h">
+  <div class="wrap">
+    <h2 id="method-h" class="reveal">Как рождается заметка</h2>
+    <p class="sub reveal">Методика из скилла <code>wiki-arch</code>: верить коду, а не README, и оставлять след к исходнику у каждого факта.</p>
+    <ol class="flow" id="flow">
+      <li class="reveal"><span class="fn">1</span><h3>Скелет</h3><p>Манифест, README и композиционный корень — точка, где собираются компоненты.</p><code>Cargo.toml · ya.make</code></li>
+      <li class="reveal"><span class="fn">2</span><h3>Индекс</h3><p>Полный перечень модулей и крейтов с назначениями из doc-комментариев.</p><code>Crate Index · Code Index</code></li>
+      <li class="reveal"><span class="fn">3</span><h3>Исследование</h3><p>Подсистемы разбираются параллельно: запись, запросы, хранение, сервер.</p><code>субагенты</code></li>
+      <li class="reveal"><span class="fn">4</span><h3>Синтез</h3><p>Факт попадает в заметку только с цитатой на файл и символ.</p><code>[source:путь::Символ]</code></li>
+      <li class="reveal"><span class="fn">5</span><h3>Диаграмма и Фейнман</h3><p>Под каждой схемой — объяснение простыми словами, как для новичка.</p><code>```mermaid</code></li>
+      <li class="reveal"><span class="fn">6</span><h3>Скилл и lint</h3><p>Ссылки резолвятся, блоки сбалансированы, знание упаковано для агентов.</p><code>skills/*/SKILL.md</code></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec alt" id="factory" aria-labelledby="factory-h">
+  <div class="wrap">
+    <h2 id="factory-h" class="reveal">Фабрика кода: изменение принимается по доказательствам</h2>
+    <p class="sub reveal">Агент предлагает изменение. Фабрика снимает два снимка, строит граф, гонит обязательный тест и отдаёт всё чистому ядру. Публикация — только при <code>Accepted</code>, разрешении политики и атомарном compare-and-swap ветки.</p>
+    <div class="route reveal" id="route">
+      <div class="track" aria-hidden="true"><span class="token"></span></div>
+      <ol>
+        <li><b>Агент</b><span>намерение и диапазон base..result</span></li>
+        <li><b>factory-vcs</b><span>рабочие копии, снимок = дерево коммита</span></li>
+        <li><b>entity-recognise</b><span>граф крейтов и модулей, покрытие с причиной</span></li>
+        <li><b>cargo test</b><span>точное имя; ноль тестов — Skipped</span></li>
+        <li class="core"><b>decide</b><span>четыре проверки, пакет доказательств</span></li>
+        <li class="core"><b>policy</b><span>Allow даёт Permit, иначе стоп</span></li>
+        <li class="ok"><b>publish</b><span>update-ref при ожидаемой версии → квитанция</span></li>
+      </ol>
+      <p class="zone"><i></i>чистые функции без I/O: решения воспроизводимы по тем же входам</p>
+    </div>
+    <div class="phases reveal" id="phases"></div>
+    <p class="more reveal"><a href="#/n/ai-pdlc/Research/%D0%9F%D0%BB%D0%B0%D0%BD%20%D1%80%D0%B5%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D0%B8%20%D1%84%D0%B0%D0%B1%D1%80%D0%B8%D0%BA%D0%B8%20%D0%BA%D0%BE%D0%B4%D0%B0" id="planLink">Открыть план реализации →</a></p>
+  </div>
+</section>
+
+<section class="sec" id="hubs" aria-labelledby="hubs-h">
+  <div class="wrap two">
+    <div>
+      <h2 id="hubs-h" class="reveal">Где сходятся связи</h2>
+      <p class="sub reveal">Заметки с наибольшим числом связей — лучшие точки входа. Карты баз, обзоры систем и сквозные пути данных держат граф вместе.</p>
+    </div>
+    <ol class="hubs reveal" id="hubList"></ol>
+  </div>
+</section>
+
+<section class="sec alt" id="catalog" aria-labelledby="catalog-h">
+  <div class="wrap">
+    <div class="cat-head">
+      <h2 id="catalog-h" class="reveal">Каталог</h2>
+      <label class="filter"><span class="sr">Фильтр каталога</span><input id="catFilter" type="search" placeholder="Фильтр по названию" autocomplete="off"></label>
+    </div>
+    <div class="catalog" id="catalogList"></div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p><b>Wiki_Arch</b> — архитектурная вторая память для ИИ-агентов в духе идей Андрея Карпати: Obsidian-совместимый Markdown, Mermaid и wikilinks.</p>
+    <p class="mute" id="buildInfo">Сайт собран из папки DB/ генератором site/build.py.</p>
+    <p><a class="home" href="/">← Все архитектурные атласы</a></p>
+  </div>
+</footer>
+
+<div class="reader" id="reader" aria-hidden="true">
+  <div class="scrim" data-close></div>
+  <article class="panel" role="dialog" aria-modal="true" aria-labelledby="rTitle">
+    <div class="rbar">
+      <span class="chip" id="rBase"></span><span class="crumb" id="rCrumb"></span>
+      <div class="ractions">
+        <button type="button" class="icon" id="rGraph" title="Показать в графе" aria-label="Показать в графе"><svg viewBox="0 0 24 24"><circle cx="6" cy="7" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="15" cy="18" r="2.5"/><path d="M8.3 7.5l7.4-1M7.6 9l6 7.2M17.4 8.4l-1.7 7.2"/></svg></button>
+        <button type="button" class="icon" id="rCopy" title="Скопировать ссылку" aria-label="Скопировать ссылку"><svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1"/></svg></button>
+        <button type="button" class="icon" data-close title="Закрыть" aria-label="Закрыть"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      </div>
+    </div>
+    <div class="rscroll" id="rScroll">
+      <h1 id="rTitle"></h1>
+      <div class="rtags" id="rTags"></div>
+      <div class="md" id="rBody"></div>
+      <div class="rlinks" id="rLinks"></div>
+    </div>
+  </article>
+</div>
+
+<div class="palette" id="palette" aria-hidden="true">
+  <div class="scrim" data-pclose></div>
+  <div class="pbox" role="dialog" aria-modal="true" aria-label="Поиск по заметкам">
+    <label class="pin"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span class="sr">Запрос</span><input id="pInput" type="search" placeholder="WAL, KQP, Evidence Bundle, таблетки…" autocomplete="off" spellcheck="false"><kbd>Esc</kbd></label>
+    <ul class="pres" id="pRes" role="listbox"></ul>
+    <p class="pfoot" id="pFoot">↑↓ выбрать · Enter открыть · ищет по названиям, а после загрузки текстов — и по содержимому</p>
+  </div>
+</div>
+
+<script src="app.js" defer></script>
+</body>
+</html>
