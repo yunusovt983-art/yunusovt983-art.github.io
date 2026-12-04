@@ -12,7 +12,7 @@ let G = null, nodes = [], edges = [], adj = [], byId = new Map(), colors = [];
 let docs = null, docsPromise = null, back = null;
 
 /* ---------- data ---------- */
-fetch('graph.json').then(r => r.json()).then(init).catch(err => {
+fetch('graph.json?v=212dfbf8a1').then(r => r.json()).then(init).catch(err => {
   $('#loader').innerHTML = 'Не удалось загрузить граф: ' + esc(err.message);
 });
 
@@ -397,7 +397,8 @@ function cards() {
     return '<article class="card reveal" style="--c:' + b.color + '"><div class="card-top"><div><h3>' + esc(b.title) + '</h3><div class="ver">' + esc(b.sub) + '</div></div><canvas data-b="' + i + '" aria-hidden="true"></canvas></div>' +
       '<p>' + esc(b.about) + '</p><div class="nums"><div><b>' + own.length + '</b><span>' + plural(own.length, 'заметка', 'заметки', 'заметок') + '</span></div><div><b>' + diag + '</b><span>' + plural(diag, 'диаграмма', 'диаграммы', 'диаграмм') + '</span></div><div><b>' + links + '</b><span>' + plural(links, 'связь', 'связи', 'связей') + '</span></div></div>' +
       '<div class="hubl">' + top.map(n => '<a href="' + href(n.id) + '">' + esc(n.t) + '</a>').join('') + '</div>' +
-      (home ? '<a class="openmap" href="' + href(home.id) + '">Открыть карту базы →</a>' : '') + '</article>';
+      '<div class="maps">' + (home ? '<a class="openmap" href="' + href(home.id) + '">Открыть карту базы →</a>' : '') +
+      (b.page ? '<a class="openmap" href="' + esc(b.page) + '">Граф в стиле Obsidian →</a>' : '') + '</div></article>';
   }).join('');
   el.querySelectorAll('canvas').forEach(c => Cards.add(+c.dataset.b, c));
   if (!reduce && matchMedia('(hover: hover)').matches) el.querySelectorAll('.card').forEach(card => {
@@ -472,7 +473,7 @@ const loadMermaid = () => mermaidP || (mermaidP = script('https://cdn.jsdelivr.n
 }));
 function loadDocs(onProgress) {
   if (docsPromise) return docsPromise;
-  docsPromise = fetch('notes.json').then(async r => {
+  docsPromise = fetch('notes.json?v=2230ae00d5').then(async r => {
     if (!r.body || !r.body.getReader) return r.json();
     const rd = r.body.getReader(), parts = []; let got = 0;
     for (;;) { const {done, value} = await rd.read(); if (done) break; parts.push(value); got += value.length; onProgress && onProgress(got); }

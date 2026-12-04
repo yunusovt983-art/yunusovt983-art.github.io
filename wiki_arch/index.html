@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Onest:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap&subset=cyrillic" rel="stylesheet">
-<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="app.css?v=f9b1f4206f">
 </head>
 <body>
 
@@ -21,6 +21,7 @@
   <nav class="nav-links" aria-label="Разделы">
     <a href="#bases">Базы</a><a href="#anatomy">Анатомия</a><a href="#method">Метод</a><a href="#factory">Фабрика</a><a href="#catalog">Каталог</a>
   </nav>
+  <details class="dbm" id="dbm"><summary>DataBase<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="dbm-list"><p>Графы баз в стиле Obsidian</p><a href="oceanbase.html" style="--c:#c792ff"><i></i><span><b>OceanBase</b><small>5.0.1 CE · C++ · 9,8 млн строк</small></span></a><a href="ydb.html" style="--c:#5ad1ff"><i></i><span><b>YDB</b><small>26.4.1.900 · C++ · 8,2 млн строк</small></span></a></div></details>
   <button class="kbtn" id="openSearch" type="button" aria-label="Поиск по заметкам"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span>Поиск</span><kbd>⌘K</kbd></button>
 </header>
 
@@ -162,6 +163,7 @@
   </div>
 </div>
 
-<script src="app.js" defer></script>
+<script src="menu.js?v=5693ebc58e" defer></script>
+<script src="app.js?v=eefc7c1f6c" defer></script>
 </body>
 </html>

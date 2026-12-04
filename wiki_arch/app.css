@@ -35,6 +35,21 @@ button{font:inherit;color:inherit}
 .kbtn:hover{color:var(--ink);border-color:rgba(255,255,255,.25)}
 .kbtn svg,.pin svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
 
+/* DataBase menu: links to the graph page of each base */
+.dbm{position:relative;flex:none}
+.dbm summary{list-style:none;display:flex;align-items:center;gap:6px;height:40px;padding:0 12px 0 15px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.04);cursor:pointer;font-size:15px;white-space:nowrap;transition:border-color .2s,background .2s}
+.dbm summary::-webkit-details-marker{display:none}
+.dbm summary:hover,.dbm[open] summary{border-color:rgba(255,255,255,.25);background:rgba(255,255,255,.08)}
+.dbm summary svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+.dbm[open] summary svg{transform:rotate(180deg)}
+.dbm-list{position:absolute;z-index:35;right:0;top:calc(100% + 8px);width:290px;padding:8px;border-radius:16px;border:1px solid var(--line);background:rgba(12,14,20,.97);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 24px 60px -20px rgba(0,0,0,.85)}
+.dbm-list p{margin:4px 10px 8px;font:600 11.5px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.dbm-list a{display:flex;align-items:center;gap:12px;padding:10px;border-radius:10px;text-decoration:none}
+.dbm-list a:hover,.dbm-list a[aria-current]{background:rgba(255,255,255,.07)}
+.dbm-list i{flex:none;width:10px;height:10px;border-radius:50%;background:var(--c);box-shadow:0 0 12px var(--c)}
+.dbm-list b{display:block;font-weight:600;font-size:15px}
+.dbm-list small{display:block;font-size:12.5px;color:var(--mute)}
+
 /* hero */
 .hero{position:relative;height:100svh;min-height:620px;max-height:1100px;overflow:hidden;isolation:isolate;
   background:radial-gradient(60% 50% at 75% 40%,rgba(90,209,255,.10),transparent 70%),radial-gradient(45% 45% at 20% 75%,rgba(200,245,96,.07),transparent 70%),radial-gradient(40% 40% at 85% 85%,rgba(255,122,89,.08),transparent 70%),var(--bg)}
@@ -109,7 +124,8 @@ h2{font-size:clamp(28px,3.6vw,46px);max-width:20ch}
 .hubl{display:flex;flex-wrap:wrap;gap:8px}
 .hubl a,.openmap{font-size:14px;text-decoration:none;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.03);transition:border-color .2s,background .2s}
 .hubl a:hover{border-color:var(--c);background:color-mix(in srgb,var(--c) 10%,transparent)}
-.openmap{display:inline-flex;margin-top:16px;border-color:color-mix(in srgb,var(--c) 50%,transparent);color:var(--c);font-weight:600}
+.maps{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.openmap{display:inline-flex;border-color:color-mix(in srgb,var(--c) 50%,transparent);color:var(--c);font-weight:600}
 .openmap:hover{background:color-mix(in srgb,var(--c) 14%,transparent)}
 
 /* anatomy */
@@ -286,9 +302,11 @@ h2{font-size:clamp(28px,3.6vw,46px);max-width:20ch}
   .route li::before{top:12px}
 }
 @media(max-width:720px){
+  .nav{gap:10px}
   .nav-links{display:none}
-  .kbtn{margin-left:auto}
-  .kbtn kbd{display:none}
+  .dbm{margin-left:auto}
+  .kbtn{padding:0 11px}
+  .kbtn span,.kbtn kbd{display:none}
   .hero{min-height:600px}
   .hero-copy{bottom:116px}
   .hero h1{font-size:clamp(36px,11vw,52px)}
