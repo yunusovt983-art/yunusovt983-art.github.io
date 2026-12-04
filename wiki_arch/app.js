@@ -40,6 +40,8 @@ function init(g) {
 
 function counters() {
   const s = G.stats, vals = {notes: s.notes, edges: s.edges, diagrams: s.diagrams};
+  const words = {notes: ['заметка', 'заметки', 'заметок'], edges: ['связь', 'связи', 'связей'], diagrams: ['диаграмма', 'диаграммы', 'диаграмм']};
+  document.querySelectorAll('[data-word]').forEach(el => { const k = el.dataset.word; el.textContent = plural(vals[k], ...words[k]); });
   document.querySelectorAll('[data-count]').forEach(el => {
     const to = vals[el.dataset.count];
     if (reduce) { el.textContent = to.toLocaleString('ru-RU'); return; }
@@ -64,8 +66,11 @@ const Graph = (() => {
 
   function layout() {
     const rnd = seeded(42), n = G.nodes.length, B = G.bases.length;
-    const corners = [[1, 1, 1], [-1, -1, 1], [-1, 1, -1], [1, -1, -1]].map(v => v.map(x => x * 108));
-    const pos = G.nodes.map(nd => { const c = corners[nd.b % 4]; return [c[0] + (rnd() - .5) * 120, c[1] + (rnd() - .5) * 120, c[2] + (rnd() - .5) * 120]; });
+    // Up to four bases sit on the corners of a tetrahedron, five on a triangular bipyramid.
+    const corners = (B <= 4
+      ? [[1, 1, 1], [-1, -1, 1], [-1, 1, -1], [1, -1, -1]].map(v => v.map(x => x * 108))
+      : [[1, 0, 0], [-.5, 0, .866], [0, -1, 0], [0, 1, 0], [-.5, 0, -.866]].map(v => v.map(x => x * 187)));
+    const pos = G.nodes.map(nd => { const c = corners[nd.b % corners.length]; return [c[0] + (rnd() - .5) * 120, c[1] + (rnd() - .5) * 120, c[2] + (rnd() - .5) * 120]; });
     const vel = G.nodes.map(() => [0, 0, 0]);
     const live = G.nodes.map(nd => !nd.h);
     const iters = 340;
@@ -81,7 +86,7 @@ const Graph = (() => {
           dx *= f; dy *= f; dz *= f;
           v[0] += dx; v[1] += dy; v[2] += dz; vel[j][0] -= dx; vel[j][1] -= dy; vel[j][2] -= dz;
         }
-        const c = corners[G.nodes[i].b % 4];
+        const c = corners[G.nodes[i].b % corners.length];
         v[0] += (c[0] - p[0]) * .010 - p[0] * .002; v[1] += (c[1] - p[1]) * .010 - p[1] * .002; v[2] += (c[2] - p[2]) * .010 - p[2] * .002;
       }
       for (const [i, j] of edges) {
