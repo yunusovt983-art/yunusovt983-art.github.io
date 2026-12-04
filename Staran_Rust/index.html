@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Staran_Rust — ассоциативный процессор 1972 года в живом графе</title>
+<meta name="description" content="STARAN-S, ассоциативный процессор Goodyear Aerospace 1972 года: вики по руководству GER-15637, программная модель staran-rs на Rust, APPLE-листинги, первоисточники и скиллы агентов в одном трёхмерном графе.">
+<meta name="theme-color" content="#06070b">
+<meta property="og:title" content="Staran_Rust — ассоциативный процессор 1972 года в живом графе">
+<meta property="og:description" content="Как устроен STARAN-S, как его модель работает на Rust и откуда это известно: вики, код, листинги APPLE и 22 первоисточника.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2306070b'/%3E%3Cg fill='%235ad1ff'%3E%3Crect x='14' y='14' width='6' height='6' rx='1.5'/%3E%3Crect x='14' y='24' width='6' height='6' rx='1.5'/%3E%3Crect x='24' y='34' width='6' height='6' rx='1.5'/%3E%3Crect x='34' y='14' width='6' height='6' rx='1.5'/%3E%3Crect x='44' y='24' width='6' height='6' rx='1.5'/%3E%3C/g%3E%3Crect x='32' y='11' width='10' height='42' rx='3' fill='none' stroke='%23ff7a59' stroke-width='2.5'/%3E%3Crect x='14' y='46' width='36' height='6' rx='2' fill='%23c8f560'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Onest:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap&subset=cyrillic" rel="stylesheet">
+<link rel="stylesheet" href="app.css?v=cecc98909d">
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <a class="logo" href="#top" aria-label="Staran_Rust, в начало"><span class="logo-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>Staran_Rust</a>
+  <nav class="nav-links" aria-label="Разделы">
+    <a href="#bases">Слои</a><a href="#machine">Поиск</a><a href="#ideas">Идеи</a><a href="#method">Метод</a><a href="#stages">Этапы</a><a href="#catalog">Каталог</a>
+  </nav>
+  <details class="dbm" id="dbm"><summary>Проект<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="dbm-list">
+    <p>Staran_Rust</p>
+    <a href="graph.html" style="--c:#c8f560"><i></i><span><b>Граф в стиле Obsidian</b><small>фильтры, силы, локальный граф</small></span></a>
+    <a href="https://github.com/yunusovt983-art/Staran_Rust" style="--c:#ff7a59"><i></i><span><b>Репозиторий</b><small>исходники на GitHub</small></span></a>
+    <a href="/" style="--c:#5ad1ff"><i></i><span><b>Все атласы</b><small>yunusovt983-art.github.io</small></span></a>
+  </div></details>
+  <button class="kbtn" id="openSearch" type="button" aria-label="Поиск по узлам"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span>Поиск</span><kbd>⌘K</kbd></button>
+</header>
+
+<main id="top">
+<section class="hero" aria-labelledby="hero-h">
+  <canvas id="stars" aria-hidden="true"></canvas>
+  <canvas id="graph" role="img" aria-label="Трёхмерный граф проекта: узлы — заметки, файлы кода, листинги и первоисточники, цвет — слой, линии — ссылки между ними"></canvas>
+  <div class="hero-copy">
+    <h1 id="hero-h" class="brand">Staran<span class="grad">_Rust</span></h1>
+    <p class="tagline">Ассоциативный процессор 1972 года в живом графе</p>
+    <p class="lead">Каждая точка — заметка, модуль, листинг или первоисточник, каждая линия — ссылка. <b data-count="notes">111</b> <span data-word="notes">узлов</span>, <b data-count="edges">500</b> <span data-word="edges">связей</span>, <b data-count="listings">39</b> <span data-word="listings">листингов</span> APPLE и <b data-count="pdfs">22</b> PDF о том, как устроен STARAN-S, как его модель работает на Rust и откуда это известно.</p>
+    <div class="cta">
+      <button class="btn primary" id="explore" type="button">Исследовать граф</button>
+      <button class="btn ghost" id="searchCta" type="button">Найти узел <kbd>/</kbd></button>
+    </div>
+  </div>
+  <div class="legend" id="legend" role="group" aria-label="Фильтр по слоям"></div>
+  <div class="hint" id="hint" aria-hidden="true">Тяните, чтобы вращать · наведите на точку · нажмите, чтобы открыть</div>
+  <div class="tip" id="tip" role="status" aria-live="polite"></div>
+  <div class="loader" id="loader"><span></span>Собираю граф…</div>
+</section>
+
+<section class="sec" id="bases" aria-labelledby="bases-h">
+  <div class="wrap">
+    <h2 id="bases-h" class="reveal">Шесть слоёв одного проекта</h2>
+    <p class="sub reveal">От скана 1972 года до теста на Rust. Вики объясняет машину и её историю, staran-rs воспроизводит её семантику, листинги APPLE проверяют модель программами на языке руководства, первоисточники держат каждое число, а скиллы передают всё это агентам.</p>
+    <div class="cards" id="cards"></div>
+  </div>
+</section>
+
+<section class="sec alt" id="machine" aria-labelledby="machine-h">
+  <div class="wrap">
+    <h2 id="machine-h" class="reveal">Поиск: одна команда на все слова</h2>
+    <p class="sub reveal">STARAN-S хранит модуль как 256 слов по 256 бит, но читает его столбцами — битовыми плоскостями. Поиск сравнивает поле со значением из регистра C во всех словах сразу, разряд за разрядом, и оставляет в Y по биту на слово. Ниже — первые слова одного модуля; слова с M = 0 не голосуют.</p>
+    <div class="demo reveal">
+      <div class="demo-bar">
+        <span class="demo-key" id="demoKey">C = тег 0000</span>
+        <div class="demo-ctl">
+          <button type="button" class="dbtn" id="demoDec" aria-label="Уменьшить искомый тег">−</button>
+          <button type="button" class="dbtn" id="demoInc" aria-label="Увеличить искомый тег">+</button>
+          <button type="button" class="dbtn main" id="demoRun">EQC · искать</button>
+          <button type="button" class="dbtn" id="demoStep">STEP</button>
+        </div>
+      </div>
+      <svg id="demoMem" role="img" aria-label="Модуль памяти: столбцы — слова, строки — битовые плоскости. Поиск по тегу проходит четыре плоскости и оставляет в Y ответившие слова; resolver отмечает первое."></svg>
+      <p class="demo-status" id="demoStatus" role="status" aria-live="polite"></p>
+    </div>
+    <div class="route reveal" id="route">
+      <div class="track" aria-hidden="true"><span class="token"></span></div>
+      <ol>
+        <li><b>LI C</b><span>искомое значение — в 32-битный регистр C</span></li>
+        <li class="core"><b>EQC</b><span>поле сравнивается с C во всех словах сразу, плоскость за плоскостью</span></li>
+        <li class="core"><b>Y</b><span>отклик: один бит на слово, «вот эти подошли»</span></li>
+        <li class="core"><b>L M,Y</b><span>отклик становится маской — правом голоса</span></li>
+        <li><b>FIND</b><span>resolver: адрес первого отклика в FP1:FP2</span></li>
+        <li><b>LC · SCW</b><span>скаляр читает или пишет одно слово по link pointer</span></li>
+        <li class="ok"><b>STEP</b><span>сбросить найденный бит и взять следующий</span></li>
+      </ol>
+      <p class="zone"><i></i>в массиве: одна команда на все 256 слов модуля, без цикла и индекса</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="ideas" aria-labelledby="ideas-h">
+  <div class="wrap two">
+    <div>
+      <h2 id="ideas-h" class="reveal">Шесть идей, на которых стоит машина</h2>
+      <p class="sub reveal">Руководство GER-15637 — про синтаксис, а не про железо. Архитектура спрятана в главе 1, во вступлениях к главе 2 и в приложении C. Вики собирает её в шесть мыслей.</p>
+      <ul class="principles reveal">
+        <li><b>Память нарезана плоскостями.</b> Строка — запись, но железо думает столбцами.</li>
+        <li><b>У слова есть бит маски.</b> M, Y и X живут рядом с данными.</li>
+        <li><b>Поиск — одна команда на 256 слов.</b> Не цикл, не индекс, не курсор.</li>
+        <li><b>Маска — право голоса.</b> Слово либо участвует, либо для операции его нет.</li>
+        <li><b>Resolver возвращает к «по одному».</b> FIND и STEP выбирают первый отклик.</li>
+        <li><b>Программа чередует вектор и скаляр.</b> В этом и сила, и предел.</li>
+      </ul>
+    </div>
+    <div>
+      <div class="layers reveal" id="layers" aria-label="Из чего собран граф: число узлов по видам и слоям"></div>
+      <p class="cap reveal">Из чего собран граф: виды узлов по слоям.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec alt" id="method" aria-labelledby="method-h">
+  <div class="wrap">
+    <h2 id="method-h" class="reveal">Как страница руководства становится тестом</h2>
+    <p class="sub reveal">Метод проекта: верить тексту руководства, а не пересказу, давать печатную страницу у каждого факта и проверять модель независимым скалярным расчётом.</p>
+    <ol class="flow" id="flow">
+      <li class="reveal"><span class="fn">1</span><h3>Скан</h3><p>Печатная страница GER-15637, а не номер страницы PDF: смещение меняется от главы к главе.</p><code>с. 2-58 = PDF 71</code></li>
+      <li class="reveal"><span class="fn">2</span><h3>Журнал</h3><p>Страница → цитата → идея → заметка. Таблица смещений рядом.</p><code>13-reading-log.md</code></li>
+      <li class="reveal"><span class="fn">3</span><h3>Заметка</h3><p>Одна мысль, ссылки на соседей, честная граница: таймингов в руководстве нет.</p><code>Wiki/00…16</code></li>
+      <li class="reveal"><span class="fn">4</span><h3>Модель</h3><p>Python без зависимостей, 40 случайных прогонов против скалярного оракула.</p><code>array_mod.py</code></li>
+      <li class="reveal"><span class="fn">5</span><h3>Тест</h3><p>Листинг APPLE исполняется в Rust, слова сравниваются целиком.</p><code>tests/apple_sm.rs</code></li>
+      <li class="reveal"><span class="fn">6</span><h3>Скилл</h3><p>Правила и ловушки упакованы для агентов, чтобы знание не терялось.</p><code>.agents/skills</code></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec" id="stages" aria-labelledby="stages-h">
+  <div class="wrap">
+    <h2 id="stages-h" class="reveal">Восемь этапов staran-rs</h2>
+    <p class="sub reveal">От первых листингов со страницы 2-59 до релиза 0.2.0. Каждый этап опирается на заметку вики и закрыт тестами.</p>
+    <div class="phases reveal" id="phases">
+      <div class="ph"><b>Этап 1<em>закрыт</em></b><h3>Ядро APPLE</h3><p>LN M,Y и LN Y,TAG со с. 2-59, LI FP1, косвенная адресация, пост-шаг, разрушение X.</p></div>
+      <div class="ph"><b>Этап 2<em>закрыт</em></b><h3>Алгебра масок</h3><p>HitsExpr над сохранёнными масками, HitsPlan, слоты-выражения, FP1 при пустой маске.</p></div>
+      <div class="ph"><b>Этап 3<em>закрыт</em></b><h3>Текстовый APPLE</h3><p>EQC и GTC, FIND и STEP, BRS и BNR, ADF: цикл «поиск → маска → resolver» в листинге.</p></div>
+      <div class="ph"><b>Этап 4<em>закрыт</em></b><h3>Модули и AS</h3><p>ArraySystem: до 32 модулей, 32-битный регистр AS, resolver поверх модулей.</p></div>
+      <div class="ph"><b>Этап 5<em>закрыт</em></b><h3>Задача УВД</h3><p>256 синтетических треков и 400 отметок: поиск по соседним ячейкам сетки и цикл STEP сверены со скалярным расчётом.</p></div>
+      <div class="ph"><b>Этап 6<em>закрыт</em></b><h3>Хэмминг</h3><p>Бинарные эмбеддинги: расстояние по битовым плоскостям и k ближайших.</p></div>
+      <div class="ph"><b>Этап 7<em>закрыт</em></b><h3>Замеры</h3><p>HitsPlan в 22,9 раза быстрее повторного eval_hits: 0,442 мс против 10,1 мс. Это модель, не железо.</p></div>
+      <div class="ph r"><b>Этап 8<em>закрыт</em></b><h3>Релиз 0.2.0</h3><p>README, вики и cargo doc описывают один набор возможностей; тег v0.2.0.</p></div>
+    </div>
+    <p class="more reveal"><a href="#" id="planLink">Открыть план реализации →</a></p>
+  </div>
+</section>
+
+<section class="sec alt" id="hubs" aria-labelledby="hubs-h">
+  <div class="wrap two">
+    <div>
+      <h2 id="hubs-h" class="reveal">Где сходятся связи</h2>
+      <p class="sub reveal">Узлы с наибольшим числом связей — лучшие точки входа. Руководство GER-15637 цитирует почти каждая заметка; карты вики и библиотеки держат граф вместе.</p>
+    </div>
+    <ol class="hubs reveal" id="hubList"></ol>
+  </div>
+</section>
+
+<section class="sec" id="catalog" aria-labelledby="catalog-h">
+  <div class="wrap">
+    <div class="cat-head">
+      <h2 id="catalog-h" class="reveal">Каталог</h2>
+      <label class="filter"><span class="sr">Фильтр каталога</span><input id="catFilter" type="search" placeholder="Фильтр по названию" autocomplete="off"></label>
+    </div>
+    <div class="catalog" id="catalogList"></div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p><b>Staran_Rust</b> — программная модель ассоциативного процессора STARAN-S (Goodyear Aerospace, 1972) на Rust и второй мозг по руководству GER-15637: Markdown, относительные ссылки, исполняемые эксперименты.</p>
+    <p class="mute" id="buildInfo">Сайт собран генератором site/build.py.</p>
+    <p class="links"><a class="home" href="https://github.com/yunusovt983-art/Staran_Rust">Репозиторий на GitHub</a><a class="home" href="graph.html">Граф в стиле Obsidian</a><a class="home" href="/">← Все архитектурные атласы</a></p>
+  </div>
+</footer>
+
+<div class="reader" id="reader" aria-hidden="true">
+  <div class="scrim" data-close></div>
+  <article class="panel" role="dialog" aria-modal="true" aria-labelledby="rTitle">
+    <div class="rbar">
+      <span class="chip" id="rBase"></span><span class="crumb" id="rCrumb"></span>
+      <div class="ractions">
+        <a class="icon" id="rGit" title="Открыть на GitHub" aria-label="Открыть на GitHub" target="_blank" rel="noopener" hidden><svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1h5"/></svg></a>
+        <button type="button" class="icon" id="rGraph" title="Показать в графе" aria-label="Показать в графе"><svg viewBox="0 0 24 24"><circle cx="6" cy="7" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="15" cy="18" r="2.5"/><path d="M8.3 7.5l7.4-1M7.6 9l6 7.2M17.4 8.4l-1.7 7.2"/></svg></button>
+        <button type="button" class="icon" id="rCopy" title="Скопировать ссылку" aria-label="Скопировать ссылку"><svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1"/></svg></button>
+        <button type="button" class="icon" data-close title="Закрыть" aria-label="Закрыть"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      </div>
+    </div>
+    <div class="rscroll" id="rScroll">
+      <h1 id="rTitle"></h1>
+      <div class="rtags" id="rTags"></div>
+      <div class="md" id="rBody"></div>
+      <div class="rlinks" id="rLinks"></div>
+    </div>
+  </article>
+</div>
+
+<div class="palette" id="palette" aria-hidden="true">
+  <div class="scrim" data-pclose></div>
+  <div class="pbox" role="dialog" aria-modal="true" aria-label="Поиск по узлам">
+    <label class="pin"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span class="sr">Запрос</span><input id="pInput" type="search" placeholder="Resolver, FIND, GER-15636, HitsPlan, AWACS…" autocomplete="off" spellcheck="false"><kbd>Esc</kbd></label>
+    <ul class="pres" id="pRes" role="listbox"></ul>
+    <p class="pfoot" id="pFoot">↑↓ выбрать · Enter открыть · ищет по названиям, а после загрузки текстов — и по содержимому</p>
+  </div>
+</div>
+
+<script src="menu.js?v=5693ebc58e" defer></script>
+<script src="app.js?v=71ecb03da2" defer></script>
+<script src="machine.js?v=8ee8ad3031" defer></script>
+</body>
+</html>

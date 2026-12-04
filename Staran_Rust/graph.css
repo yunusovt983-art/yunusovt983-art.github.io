@@ -1,0 +1,121 @@
+/* Graph pages (oceanbase.html, ydb.html): an Obsidian-style dark graph canvas with a
+   toolbar, a settings panel, a group legend, a note panel with the local graph, and a
+   folder explorer below. --acc is the base colour, set on <body> by the template. */
+
+.og-page{background:#101114}
+.og-page .nav{background:rgba(16,17,20,.88);backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3);border-color:var(--line)}
+
+/* stage */
+.og-stage{position:relative;height:calc(100svh - 64px);min-height:520px;max-height:1200px;margin-top:64px;overflow:hidden;border-bottom:1px solid var(--line);
+  background:radial-gradient(70% 60% at 62% 48%,color-mix(in srgb,var(--acc) 7%,transparent),transparent 72%),#1b1b1f}
+#og{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+#og.grabbing,#local.grabbing{cursor:grabbing}
+
+.og-head{position:absolute;z-index:2;left:max(4vw,16px);top:24px;max-width:min(420px,56vw);pointer-events:none}
+.og-head::before{content:"";position:absolute;inset:-34px -70px -34px -90px;z-index:-1;background:radial-gradient(closest-side,rgba(27,27,31,.92),rgba(27,27,31,.6) 62%,transparent)}
+.og-kicker{margin:0;font:600 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--acc)}
+.og-head h1{margin:.25em 0 .15em;font-size:clamp(30px,4vw,50px);font-weight:800;line-height:1;display:flex;align-items:center;gap:14px}
+.og-head h1 i{flex:none;width:14px;height:14px;border-radius:50%;background:var(--acc);box-shadow:0 0 18px var(--acc)}
+.og-sub{margin:0;font:13.5px var(--mono);color:var(--mute)}
+.og-about{margin:12px 0 0;font-size:15px;line-height:1.5;color:#c3c8d3}
+.og-stats{margin:10px 0 0;font-size:14px;color:var(--mute)}
+.og-stats b{color:var(--ink);font-variant-numeric:tabular-nums}
+
+/* toolbar */
+.og-tools{position:absolute;z-index:3;top:18px;right:max(2vw,16px);display:flex;align-items:center;gap:4px;padding:5px;border-radius:12px;background:rgba(36,36,41,.9);border:1px solid rgba(255,255,255,.08);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.og-search{display:flex;align-items:center;gap:8px;height:36px;padding:0 6px 0 10px;border-radius:8px;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.06);cursor:text}
+.og-search:focus-within{border-color:var(--acc)}
+.og-search svg{width:16px;height:16px;flex:none;fill:none;stroke:var(--mute);stroke-width:2;stroke-linecap:round}
+.og-search input{width:170px;border:0;background:none;color:var(--ink);font:14px var(--text);outline:none}
+.og-search input::-webkit-search-cancel-button{filter:invert(.6)}
+.og-found{font:12px var(--mono);color:var(--mute);padding:0 6px;white-space:nowrap}
+.og-found:empty{display:none}
+.og-btn{width:36px;height:36px;border-radius:8px;border:0;background:transparent;color:#a9adb8;display:grid;place-items:center;cursor:pointer;flex:none}
+.og-btn:hover,.og-btn[aria-expanded=true]{background:rgba(255,255,255,.09);color:var(--ink)}
+.og-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* settings panel, after the graph view settings of Obsidian */
+.og-set{position:absolute;z-index:3;top:70px;right:max(2vw,16px);width:300px;max-height:calc(100% - 150px);overflow-y:auto;overscroll-behavior:contain;padding:4px 0;border-radius:12px;background:rgba(36,36,41,.97);border:1px solid rgba(255,255,255,.08);box-shadow:0 22px 50px -20px rgba(0,0,0,.75);font-size:14px}
+.og-set[hidden]{display:none}
+.og-set details{padding:2px 14px 10px;border-bottom:1px solid rgba(255,255,255,.06)}
+.og-set details:last-child{border-bottom:0}
+.og-set summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:9px 0;font-weight:600;color:#dcdde2}
+.og-set summary::-webkit-details-marker{display:none}
+.og-set summary::before{content:"";width:6px;height:6px;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:rotate(-45deg);transition:transform .2s}
+.og-set details[open]>summary::before{transform:rotate(45deg)}
+.og-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 0;color:#b9bdc7;cursor:pointer}
+.og-row.col{flex-direction:column;align-items:stretch;gap:2px}
+.og-row.col span{display:flex;justify-content:space-between}
+.og-row output{font:12px var(--mono);color:var(--mute)}
+.og-set input[type=range],.og-lbar input[type=range]{accent-color:var(--acc);width:100%;margin:4px 0}
+.tg{appearance:none;-webkit-appearance:none;flex:none;width:34px;height:20px;margin:0;border-radius:999px;background:#4a4b52;position:relative;cursor:pointer;transition:background .2s}
+.tg::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .2s}
+.tg:checked{background:var(--acc)}
+.tg:checked::after{transform:translateX(14px)}
+.og-grp{display:flex;align-items:center;gap:10px;padding:5px 0;color:#b9bdc7}
+.og-grp label{display:flex;align-items:center;gap:8px;cursor:pointer;min-width:0}
+.og-grp input[type=checkbox]{accent-color:var(--acc);margin:0}
+.og-grp code{font-size:12px;background:none;padding:0;color:#d6d8de;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.og-grp input[type=color]{flex:none;width:20px;height:20px;padding:0;border:0;border-radius:50%;background:none;cursor:pointer}
+.og-grp input[type=color]::-webkit-color-swatch-wrapper{padding:0}
+.og-grp input[type=color]::-webkit-color-swatch{border:0;border-radius:50%}
+.og-grp em{margin-left:auto;font:12px var(--mono);font-style:normal;color:var(--mute)}
+
+/* legend, hint, link to the list */
+.og-legend{position:absolute;z-index:2;left:max(4vw,16px);right:300px;bottom:18px;display:flex;flex-wrap:wrap;gap:6px}
+.og-chip{display:inline-flex;align-items:center;gap:7px;height:30px;padding:0 11px 0 9px;border-radius:999px;border:1px solid rgba(255,255,255,.08);background:rgba(36,36,41,.82);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font-size:13px;color:#cfd2da;cursor:pointer;transition:opacity .2s,border-color .2s}
+.og-chip:hover{border-color:rgba(255,255,255,.22)}
+.og-chip i{width:9px;height:9px;border-radius:50%}
+.og-chip em{font-style:normal;color:var(--mute);font-variant-numeric:tabular-nums}
+.og-chip[aria-pressed=false]{opacity:.4}
+.og-hint{position:absolute;z-index:2;right:max(2vw,16px);bottom:62px;margin:0;font-size:12.5px;line-height:1.5;color:var(--mute);text-align:right;pointer-events:none}
+.og-down{position:absolute;z-index:2;right:max(2vw,16px);bottom:18px;font-size:13px;color:#cfd2da;text-decoration:none;padding:5px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.08);background:rgba(36,36,41,.82)}
+.og-down:hover{border-color:rgba(255,255,255,.22);color:var(--ink)}
+
+/* explorer */
+.og-tree{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:40px;align-items:start}
+.og-group{border:1px solid var(--line);border-radius:16px;padding:16px 18px 10px;background:rgba(255,255,255,.02)}
+.og-group h3{margin:0 0 8px;font:600 15px var(--text);letter-spacing:0;display:flex;align-items:center;gap:9px}
+.og-group h3 i{width:9px;height:9px;border-radius:50%;background:var(--g);box-shadow:0 0 10px var(--g)}
+.og-group h3 span{margin-left:auto;font:12px var(--mono);color:var(--mute)}
+.og-group ul{list-style:none;margin:0;padding:0}
+.og-group li{display:flex;align-items:baseline;gap:10px;padding:5px 0;border-top:1px solid rgba(255,255,255,.04)}
+.og-group li a{text-decoration:none;color:#cdd2dc;font-size:14.5px;line-height:1.35}
+.og-group li a:hover{color:var(--ink)}
+.og-group li em{margin-left:auto;font:12px var(--mono);font-style:normal;color:var(--mute)}
+
+/* note panel */
+.og-note{position:fixed;z-index:40;top:0;right:0;bottom:0;width:min(640px,100%);display:flex;flex-direction:column;background:#0f1015;border-left:1px solid var(--line);box-shadow:-30px 0 60px -30px rgba(0,0,0,.8);transform:translateX(100%);visibility:hidden;transition:transform .35s cubic-bezier(.2,.8,.2,1),visibility 0s .35s}
+.og-note.on{transform:none;visibility:visible;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.og-local{margin:10px 0 28px;border:1px solid rgba(255,255,255,.08);border-radius:14px;background:#1b1b1f;overflow:hidden}
+.og-lbar{display:flex;align-items:center;gap:12px;padding:8px 12px;border-bottom:1px solid rgba(255,255,255,.06);font-size:13px;color:var(--mute)}
+.og-lbar h4{margin:0;font:600 13px var(--mono);color:#cfd2da;white-space:nowrap}
+.og-lbar>span{white-space:nowrap}
+.og-lbar label{margin-left:auto;display:flex;align-items:center;gap:8px}
+.og-lbar input[type=range]{width:84px}
+.og-lbar output{font:12px var(--mono);color:#cfd2da;width:1ch}
+#local{display:block;width:100%;height:320px;touch-action:none;cursor:grab}
+
+@media(max-width:1080px){
+  .og-tree{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .og-hint{display:none}
+  .og-legend{right:170px}
+}
+@media(max-width:720px){
+  .og-stage{height:76svh;min-height:470px}
+  .og-tools{left:12px;right:12px;top:12px}
+  .og-search{flex:1}
+  .og-search input{width:100%}
+  .og-search kbd{display:none}
+  .og-head{top:74px;left:16px;max-width:calc(100% - 32px)}
+  .og-head h1{font-size:30px}
+  .og-about{display:none}
+  .og-set{left:12px;right:12px;top:62px;width:auto;max-height:calc(100% - 120px)}
+  .og-legend{left:12px;right:0;bottom:12px;flex-wrap:nowrap;overflow-x:auto;padding-right:12px;scrollbar-width:none}
+  .og-legend::-webkit-scrollbar{display:none}
+  .og-chip{flex:none}
+  .og-down{display:none}
+  .og-tree{grid-template-columns:minmax(0,1fr)}
+  #local{height:260px}
+  .og-lbar>span{display:none}
+}
