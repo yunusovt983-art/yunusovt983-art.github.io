@@ -10,7 +10,7 @@ let G = null, nodes = [], edges = [], adj = [], byId = new Map(), colors = [];
 let docs = null, docsPromise = null, back = null;
 
 /* ---------- data ---------- */
-fetch('graph.json?v=007db39764').then(r => r.json()).then(init).catch(err => {
+fetch('graph.json?v=e42c2fc856').then(r => r.json()).then(init).catch(err => {
   $('#loader').innerHTML = 'Не удалось загрузить граф: ' + esc(err.message);
 });
 
@@ -456,7 +456,7 @@ const loadMermaid = () => mermaidP || (mermaidP = script('https://cdn.jsdelivr.n
 }));
 function loadDocs(onProgress) {
   if (docsPromise) return docsPromise;
-  docsPromise = fetch('notes.json?v=5a91039edf').then(async r => {
+  docsPromise = fetch('notes.json?v=cacb31bf88').then(async r => {
     if (!r.body || !r.body.getReader) return r.json();
     const rd = r.body.getReader(), parts = []; let got = 0;
     for (;;) { const {done, value} = await rd.read(); if (done) break; parts.push(value); got += value.length; onProgress && onProgress(got); }
