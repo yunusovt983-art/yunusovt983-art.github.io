@@ -1,13 +1,13 @@
 /* VOICE   technical showcase with a sense of wonder: night sky over an engineer's desk
    IDEA    an observatory chart of a codebase: notes are stars, links are constellations
    PICTURE a live 3D constellation of all notes filling the first screen, coloured by base
-   COLOUR  near-black sky; each base has its colour: lime, sky blue, violet, pink, coral and gold
+   COLOUR  near-black sky; each base has its colour: lime, sky blue, violet, pink, mint, indigo, coral and gold
    TYPE    Unbounded for display, Onest for text, JetBrains Mono for code
    LAYOUT  full-bleed graph with copy in the lower left; bands below, two columns on desktop, one on phones */
 
 :root{
   --bg:#06070b;--bg2:#0b0d14;--ink:#eef1f6;--mute:#8d95a8;--line:rgba(255,255,255,.09);--glass:rgba(14,17,26,.62);
-  --c0:#c8f560;--c1:#5ad1ff;--c2:#ff7a59;--c3:#ffd166;--c4:#c792ff;--c5:#ff6fb0;
+  --c0:#c8f560;--c1:#5ad1ff;--c2:#ff7a59;--c3:#ffd166;--c4:#c792ff;--c5:#ff6fb0;--c6:#46e6a8;--c7:#7c8cff;
   --disp:"Unbounded",system-ui,sans-serif;--text:"Onest",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
   color-scheme:dark
 }
@@ -25,9 +25,9 @@ button{font:inherit;color:inherit}
 .nav{position:fixed;inset:0 0 auto 0;z-index:30;display:flex;align-items:center;gap:20px;padding:12px max(4vw,16px);padding-top:max(12px,env(safe-area-inset-top));transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
 .nav.solid{background:rgba(6,7,11,.72);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);border-color:var(--line)}
 .logo{display:flex;align-items:center;gap:10px;font:600 16px var(--disp);text-decoration:none;letter-spacing:-.01em}
-.logo-dots{display:grid;grid-template-columns:repeat(3,6px);gap:3px}
+.logo-dots{display:grid;grid-template-columns:repeat(4,6px);gap:3px}
 .logo-dots i{width:6px;height:6px;border-radius:50%}
-.logo-dots i:nth-child(1){background:var(--c0)}.logo-dots i:nth-child(2){background:var(--c1)}.logo-dots i:nth-child(3){background:var(--c3)}.logo-dots i:nth-child(4){background:var(--c2)}.logo-dots i:nth-child(5){background:var(--c4)}.logo-dots i:nth-child(6){background:var(--c5)}
+.logo-dots i:nth-child(1){background:var(--c0)}.logo-dots i:nth-child(2){background:var(--c1)}.logo-dots i:nth-child(3){background:var(--c3)}.logo-dots i:nth-child(4){background:var(--c2)}.logo-dots i:nth-child(5){background:var(--c4)}.logo-dots i:nth-child(6){background:var(--c5)}.logo-dots i:nth-child(7){background:var(--c6)}.logo-dots i:nth-child(8){background:var(--c7)}
 .nav-links{display:flex;gap:4px;margin-left:auto}
 .nav-links a{text-decoration:none;color:var(--mute);font-size:15px;padding:8px 12px;border-radius:999px;transition:color .2s,background .2s}
 .nav-links a:hover{color:var(--ink);background:rgba(255,255,255,.06)}
@@ -35,7 +35,8 @@ button{font:inherit;color:inherit}
 .kbtn:hover{color:var(--ink);border-color:rgba(255,255,255,.25)}
 .kbtn svg,.pin svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
 
-/* DataBase menu: links to the graph page of each base */
+/* Menus "DataBase" and "AI": links to the graph page of each base */
+.menus{display:flex;align-items:center;gap:8px;flex:none}
 .dbm{position:relative;flex:none}
 .dbm summary{list-style:none;display:flex;align-items:center;gap:6px;height:40px;padding:0 12px 0 15px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.04);cursor:pointer;font-size:15px;white-space:nowrap;transition:border-color .2s,background .2s}
 .dbm summary::-webkit-details-marker{display:none}
@@ -302,10 +303,16 @@ h2{font-size:clamp(28px,3.6vw,46px);max-width:20ch}
   .route li{padding:10px 10px 10px 48px}
   .route li::before{top:12px}
 }
+/* Below 1100px the section links leave the bar to the logo, both menus and search. */
+@media(max-width:1100px){.nav-links{display:none}.menus{margin-left:auto}}
+@media(max-width:520px){.logo-t{display:none}}
 @media(max-width:720px){
   .nav{gap:10px}
   .nav-links{display:none}
-  .dbm{margin-left:auto}
+  .menus{margin-left:auto;gap:6px}
+  .dbm{position:static}
+  .dbm summary{padding:0 10px 0 13px}
+  .dbm-list{left:12px;right:12px;width:auto;top:calc(100% + 4px)}
   .kbtn{padding:0 11px}
   .kbtn span,.kbtn kbd{display:none}
   .hero{min-height:600px}

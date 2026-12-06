@@ -12,7 +12,7 @@ let G = null, nodes = [], edges = [], adj = [], byId = new Map(), colors = [];
 let docs = null, docsPromise = null, back = null;
 
 /* ---------- data ---------- */
-fetch('graph.json?v=bccfd5b97b').then(r => r.json()).then(init).catch(err => {
+fetch('graph.json?v=20b38f6104').then(r => r.json()).then(init).catch(err => {
   $('#loader').innerHTML = 'Не удалось загрузить граф: ' + esc(err.message);
 });
 
@@ -67,11 +67,13 @@ const Graph = (() => {
   function layout() {
     const rnd = seeded(42), n = G.nodes.length, B = G.bases.length;
     // Bases sit on the vertices of a polyhedron: a tetrahedron for up to four, a triangular
-    // bipyramid for five, an octahedron for six, evenly spread points on a sphere beyond that.
-    // In the octahedron AI-PDLC (4) neighbours both Wiki_Arch (5) and InfluxDB (0): their notes link across.
+    // bipyramid for five, an octahedron for six, a cube for eight, evenly spread points on a sphere
+    // otherwise. In the cube AI-PDLC (6) neighbours both Wiki_Arch (7) and InfluxDB (0), whose notes
+    // link across, and Codex (4) neighbours Zed (5).
     const corners = B <= 4 ? [[1, 1, 1], [-1, -1, 1], [-1, 1, -1], [1, -1, -1]].map(v => v.map(x => x * 108))
       : B === 5 ? [[1, 0, 0], [-.5, 0, .866], [0, -1, 0], [0, 1, 0], [-.5, 0, -.866]].map(v => v.map(x => x * 187))
       : B === 6 ? [[0, 0, 1], [-1, 0, 0], [0, -1, 0], [0, 0, -1], [0, 1, 0], [1, 0, 0]].map(v => v.map(x => x * 187))
+      : B === 8 ? [[1, 1, 1], [-1, 1, 1], [-1, 1, -1], [1, -1, 1], [-1, -1, -1], [-1, -1, 1], [1, 1, -1], [1, -1, -1]].map(v => v.map(x => x * 118))
       : Array.from({length: B}, (_, i) => { const y = 1 - 2 * (i + .5) / B, r = Math.sqrt(1 - y * y), a = i * 2.39996; return [Math.cos(a) * r * 200, y * 200, Math.sin(a) * r * 200]; });
     const pos = G.nodes.map(nd => { const c = corners[nd.b % corners.length]; return [c[0] + (rnd() - .5) * 120, c[1] + (rnd() - .5) * 120, c[2] + (rnd() - .5) * 120]; });
     const vel = G.nodes.map(() => [0, 0, 0]);
@@ -476,7 +478,7 @@ const loadMermaid = () => mermaidP || (mermaidP = script('https://cdn.jsdelivr.n
 }));
 function loadDocs(onProgress) {
   if (docsPromise) return docsPromise;
-  docsPromise = fetch('notes.json?v=24a86bb8be').then(async r => {
+  docsPromise = fetch('notes.json?v=cdc4600171').then(async r => {
     if (!r.body || !r.body.getReader) return r.json();
     const rd = r.body.getReader(), parts = []; let got = 0;
     for (;;) { const {done, value} = await rd.read(); if (done) break; parts.push(value); got += value.length; onProgress && onProgress(got); }
