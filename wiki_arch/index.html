@@ -4,24 +4,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>AI-Disrupt PDLC — живой граф архитектуры</title>
-<meta name="description" content="Архитектурная вторая память для ИИ-агентов: InfluxDB 3, YDB, OceanBase, методология AI-PDLC и фабрика кода в одном трёхмерном графе знаний.">
+<meta name="description" content="Архитектурная вторая память для ИИ-агентов: InfluxDB 3, YDB, OceanBase, ClickHouse, методология AI-PDLC и фабрика кода в одном трёхмерном графе знаний.">
 <meta name="theme-color" content="#06070b">
 <meta property="og:title" content="AI-Disrupt PDLC — живой граф архитектуры">
-<meta property="og:description" content="275 заметок, 1400+ связей и 440+ диаграмм о том, как устроены InfluxDB 3, YDB, OceanBase и фабрика кода AI-PDLC.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2306070b'/%3E%3Ccircle cx='20' cy='22' r='6' fill='%23c8f560'/%3E%3Ccircle cx='44' cy='20' r='5' fill='%235ad1ff'/%3E%3Ccircle cx='40' cy='44' r='7' fill='%23ff7a59'/%3E%3Ccircle cx='18' cy='44' r='4' fill='%23ffd166'/%3E%3Ccircle cx='31' cy='33' r='4' fill='%23c792ff'/%3E%3Cpath d='M20 22L44 20L40 44L18 44Z' stroke='white' stroke-opacity='.5' fill='none' stroke-width='2'/%3E%3C/svg%3E">
+<meta property="og:description" content="389 заметок, 2200+ связей и 630+ диаграмм: InfluxDB 3 Core, YDB, OceanBase, ClickHouse, AI-PDLC и Wiki_Arch в одном графе знаний.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2306070b'/%3E%3Ccircle cx='20' cy='22' r='6' fill='%23c8f560'/%3E%3Ccircle cx='44' cy='20' r='5' fill='%235ad1ff'/%3E%3Ccircle cx='40' cy='44' r='7' fill='%23ff7a59'/%3E%3Ccircle cx='18' cy='44' r='4' fill='%23ffd166'/%3E%3Ccircle cx='31' cy='33' r='4' fill='%23c792ff'/%3E%3Ccircle cx='50' cy='34' r='3' fill='%23ff6fb0'/%3E%3Cpath d='M20 22L44 20L40 44L18 44Z' stroke='white' stroke-opacity='.5' fill='none' stroke-width='2'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Onest:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap&subset=cyrillic" rel="stylesheet">
-<link rel="stylesheet" href="app.css?v=f9b1f4206f">
+<link rel="stylesheet" href="app.css?v=d87100df0f">
 </head>
 <body>
 
 <header class="nav" id="nav">
-  <a class="logo" href="#top" aria-label="AI-Disrupt PDLC, в начало"><span class="logo-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>AI-Disrupt PDLC</a>
+  <a class="logo" href="#top" aria-label="AI-Disrupt PDLC, в начало"><span class="logo-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>AI-Disrupt PDLC</a>
   <nav class="nav-links" aria-label="Разделы">
     <a href="#bases">Базы</a><a href="#anatomy">Анатомия</a><a href="#method">Метод</a><a href="#factory">Фабрика</a><a href="#catalog">Каталог</a>
   </nav>
-  <details class="dbm" id="dbm"><summary>DataBase<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="dbm-list"><p>Графы баз в стиле Obsidian</p><a href="oceanbase.html" style="--c:#c792ff"><i></i><span><b>OceanBase</b><small>5.0.1 CE · C++ · 9,8 млн строк</small></span></a><a href="ydb.html" style="--c:#5ad1ff"><i></i><span><b>YDB</b><small>26.4.1.900 · C++ · 8,2 млн строк</small></span></a></div></details>
+  <details class="dbm" id="dbm"><summary>DataBase<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="dbm-list" aria-label="Графы баз в стиле Obsidian"><p>СУБД</p><a href="influxdb.html" style="--c:#c8f560"><i></i><span><b>InfluxDB 3 Core</b><small>3.12.3 · Rust · 92 пакета</small></span></a><a href="ydb.html" style="--c:#5ad1ff"><i></i><span><b>YDB</b><small>26.4.1.900 · C++ · 8,2 млн строк</small></span></a><a href="oceanbase.html" style="--c:#c792ff"><i></i><span><b>OceanBase</b><small>5.0.1 CE · C++ · 9,8 млн строк</small></span></a><a href="clickhouse.html" style="--c:#ff6fb0"><i></i><span><b>ClickHouse</b><small>26.11.12.3 · C++ · 2,8 млн строк</small></span></a><p>Методология и проект</p><a href="ai-pdlc.html" style="--c:#ff7a59"><i></i><span><b>AI-PDLC</b><small>методология и фабрика кода</small></span></a><a href="wiki_arch.html" style="--c:#ffd166"><i></i><span><b>Wiki_Arch</b><small>сам проект · Rust</small></span></a></div></details>
   <button class="kbtn" id="openSearch" type="button" aria-label="Поиск по заметкам"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span>Поиск</span><kbd>⌘K</kbd></button>
 </header>
 
@@ -31,8 +31,8 @@
   <canvas id="graph" role="img" aria-label="Трёхмерный граф заметок базы знаний: узлы — заметки, цвет — база, линии — ссылки между заметками"></canvas>
   <div class="hero-copy">
     <h1 id="hero-h" class="brand">AI-Disrupt <span class="grad">PDLC</span></h1>
-    <p class="tagline">Архитектура пяти систем в одном живом графе</p>
-    <p class="lead">Каждая точка — заметка, каждая линия — ссылка. <b data-count="notes">275</b> <span data-word="notes">заметок</span>, <b data-count="edges">1481</b> <span data-word="edges">связь</span> и <b data-count="diagrams">441</b> <span data-word="diagrams">диаграмма</span> о том, как устроены InfluxDB&nbsp;3, YDB, OceanBase и фабрика кода AI-PDLC. Утверждения сверены с исходниками.</p>
+    <p class="tagline">Архитектура шести систем в одном живом графе</p>
+    <p class="lead">Каждая точка — заметка, каждая линия — ссылка. <b data-count="notes">389</b> <span data-word="notes">заметок</span>, <b data-count="edges">2234</b> <span data-word="edges">связи</span> и <b data-count="diagrams">634</b> <span data-word="diagrams">диаграммы</span> о том, как устроены InfluxDB&nbsp;3, YDB, OceanBase, ClickHouse и фабрика кода AI-PDLC. Утверждения сверены с исходниками.</p>
     <div class="cta">
       <button class="btn primary" id="explore" type="button">Исследовать граф</button>
       <button class="btn ghost" id="searchCta" type="button">Найти заметку <kbd>/</kbd></button>
@@ -46,8 +46,8 @@
 
 <section class="sec" id="bases" aria-labelledby="bases-h">
   <div class="wrap">
-    <h2 id="bases-h" class="reveal">Пять баз знаний, один формат</h2>
-    <p class="sub reveal">Три внешние системы, разобранные по исходникам, методология, которую фабрика воплощает в коде, и сам проект. У каждой базы есть карта входа, слои архитектуры, понятия и DDD-разбор.</p>
+    <h2 id="bases-h" class="reveal">Шесть баз знаний, один формат</h2>
+    <p class="sub reveal">Четыре внешние системы, разобранные по исходникам, методология, которую фабрика воплощает в коде, и сам проект. У каждой базы есть карта входа, слои архитектуры, понятия и DDD-разбор.</p>
     <div class="cards" id="cards"></div>
   </div>
 </section>
@@ -164,6 +164,6 @@
 </div>
 
 <script src="menu.js?v=5693ebc58e" defer></script>
-<script src="app.js?v=eefc7c1f6c" defer></script>
+<script src="app.js?v=4c26092c33" defer></script>
 </body>
 </html>

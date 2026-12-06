@@ -1,13 +1,13 @@
 /* VOICE   technical showcase with a sense of wonder: night sky over an engineer's desk
    IDEA    an observatory chart of a codebase: notes are stars, links are constellations
    PICTURE a live 3D constellation of all notes filling the first screen, coloured by base
-   COLOUR  near-black sky; lime, sky blue, coral and gold mark the four bases
+   COLOUR  near-black sky; each base has its colour: lime, sky blue, violet, pink, coral and gold
    TYPE    Unbounded for display, Onest for text, JetBrains Mono for code
    LAYOUT  full-bleed graph with copy in the lower left; bands below, two columns on desktop, one on phones */
 
 :root{
   --bg:#06070b;--bg2:#0b0d14;--ink:#eef1f6;--mute:#8d95a8;--line:rgba(255,255,255,.09);--glass:rgba(14,17,26,.62);
-  --c0:#c8f560;--c1:#5ad1ff;--c2:#ff7a59;--c3:#ffd166;--c4:#c792ff;
+  --c0:#c8f560;--c1:#5ad1ff;--c2:#ff7a59;--c3:#ffd166;--c4:#c792ff;--c5:#ff6fb0;
   --disp:"Unbounded",system-ui,sans-serif;--text:"Onest",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
   color-scheme:dark
 }
@@ -27,7 +27,7 @@ button{font:inherit;color:inherit}
 .logo{display:flex;align-items:center;gap:10px;font:600 16px var(--disp);text-decoration:none;letter-spacing:-.01em}
 .logo-dots{display:grid;grid-template-columns:repeat(3,6px);gap:3px}
 .logo-dots i{width:6px;height:6px;border-radius:50%}
-.logo-dots i:nth-child(1){background:var(--c0)}.logo-dots i:nth-child(2){background:var(--c1)}.logo-dots i:nth-child(3){background:var(--c3)}.logo-dots i:nth-child(4){background:var(--c2)}.logo-dots i:nth-child(5){background:var(--c4)}
+.logo-dots i:nth-child(1){background:var(--c0)}.logo-dots i:nth-child(2){background:var(--c1)}.logo-dots i:nth-child(3){background:var(--c3)}.logo-dots i:nth-child(4){background:var(--c2)}.logo-dots i:nth-child(5){background:var(--c4)}.logo-dots i:nth-child(6){background:var(--c5)}
 .nav-links{display:flex;gap:4px;margin-left:auto}
 .nav-links a{text-decoration:none;color:var(--mute);font-size:15px;padding:8px 12px;border-radius:999px;transition:color .2s,background .2s}
 .nav-links a:hover{color:var(--ink);background:rgba(255,255,255,.06)}
@@ -43,7 +43,8 @@ button{font:inherit;color:inherit}
 .dbm summary svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
 .dbm[open] summary svg{transform:rotate(180deg)}
 .dbm-list{position:absolute;z-index:35;right:0;top:calc(100% + 8px);width:290px;padding:8px;border-radius:16px;border:1px solid var(--line);background:rgba(12,14,20,.97);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 24px 60px -20px rgba(0,0,0,.85)}
-.dbm-list p{margin:4px 10px 8px;font:600 11.5px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.dbm-list p{margin:4px 10px 6px;font:600 11.5px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.dbm-list a+p{margin-top:8px;padding-top:12px;border-top:1px solid var(--line)}
 .dbm-list a{display:flex;align-items:center;gap:12px;padding:10px;border-radius:10px;text-decoration:none}
 .dbm-list a:hover,.dbm-list a[aria-current]{background:rgba(255,255,255,.07)}
 .dbm-list i{flex:none;width:10px;height:10px;border-radius:50%;background:var(--c);box-shadow:0 0 12px var(--c)}

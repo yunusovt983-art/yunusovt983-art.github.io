@@ -1,4 +1,4 @@
-/* Graph pages (oceanbase.html, ydb.html): an Obsidian-style dark graph canvas with a
+/* Graph pages (one <slug>.html per base): an Obsidian-style dark graph canvas with a
    toolbar, a settings panel, a group legend, a note panel with the local graph, and a
    folder explorer below. --acc is the base colour, set on <body> by the template. */
 
